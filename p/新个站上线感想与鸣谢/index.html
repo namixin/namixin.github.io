@@ -547,9 +547,10 @@
     
 <section aria-label="评论" style="background:var(--card-background);color:var(--card-text-color-main);padding:var(--card-padding,24px);border-radius:var(--card-border-radius,12px)">
 <h2 style="margin-top:0">评论</h2>
-<p>昵称和留言审核通过后公开。邮箱仅供站点管理和联系使用，请勿在正文中填写私人信息。提交时使用 Cloudflare Turnstile 验证。</p>
+<p>昵称和留言提交后公开。邮箱仅供站点管理和联系使用，请勿在正文中填写私人信息。提交时使用 Cloudflare Turnstile 验证。</p>
 <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
-<div id="waline">正在加载评论…</div>
+<style>#waline .wl-text-number { white-space: nowrap; }</style>
+<div id="waline" style="--waline-font-size:18px">正在加载评论…</div>
 <script type="module">
 import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
 init({
