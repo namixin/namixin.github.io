@@ -1,0 +1,33 @@
+#companion {
+  position:fixed; z-index:88; right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(12px + env(safe-area-inset-bottom)); color:#393852;
+  font-family:var(--base-font-family,inherit);font-size:15px;line-height:1.65; text-align:left; --size:106px;
+}
+#site-music:not([hidden])[data-position="bottom"] ~ #companion{bottom:calc(72px + env(safe-area-inset-bottom))}
+#companion [hidden],#companion[hidden]{display:none}
+#companion button{border:0; background:none; color:inherit; padding:0; cursor:pointer; font:inherit}
+#companion button:focus-visible{outline:3px solid #898bd4;outline-offset:3px}
+#companion .pet-body,#companion canvas{display:block;width:var(--size);image-rendering:pixelated}
+#companion canvas{filter:drop-shadow(0 3px 2px #29263530)}
+#companion section{
+  position:absolute; right:4px; bottom:calc(100% + 10px);
+  width:min(290px,calc(100vw - 44px)); box-sizing:border-box;
+  padding:16px 18px 12px; background:#fffefa; border:2px solid #484563;
+  box-shadow:3px 4px #49456536; border-radius:16px;
+}
+#companion section:after{content:'';position:absolute;right:32px;bottom:-8px;width:12px;height:12px;background:inherit;border:solid #484563;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#companion .pet-text{padding-right:12px;max-height:32vh;overflow:auto;overflow-wrap:anywhere}
+#companion .pet-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin-top:10px}
+#companion .pet-actions :is(button,a){padding:5px 12px;border-radius:10px;font-size:13px;font-family:inherit;border:1px solid #525581;background:#fff;color:#525581;text-decoration:none}
+#companion .pet-actions :only-child{background:#525581;color:white}
+#companion .pet-actions :is(button,a):hover{background:#eeeef9;color:#41436a}
+#companion .pet-actions :only-child:hover{background:#41436a;color:white}
+#companion .pet-actions button:not(:only-child){flex:1;min-width:0;overflow-wrap:anywhere}
+#companion .pet-close,#companion .pet-fold{position:absolute;right:0;top:0;width:28px;height:28px;font-size:18px;line-height:1}
+#companion .pet-fold{background:#fffefa;border:1px solid #49456555;border-radius:50%;opacity:.65;right:-8px}
+#companion:hover .pet-fold{opacity:1}
+#companion.folded .pet-fold{position:static;opacity:1;width:40px;height:40px;border:2px solid #53557e;color:#555888}
+#companion.folded :is(.pet-body,section){display:none}
+@media(max-width:700px){#companion{--size:75px;right:14px;font-size:14px}}
+@media(max-height:400px){#companion{--size:56px}#companion section{right:60px;bottom:0;width:min(248px,calc(100vw - 90px))}#companion section:after{display:none}}
+@media print{#companion{display:none}}

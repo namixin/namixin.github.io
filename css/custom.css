@@ -13,9 +13,15 @@
 #site-music {
   position:fixed;z-index:90;right:calc(16px + env(safe-area-inset-right));
   bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;
-  padding:0 15px;border-radius:24px;border:1px solid var(--card-separator-color);
+  padding:0 10px;border-radius:24px;border:1px solid var(--card-separator-color);
   color:var(--card-text-color-main);background:var(--card-background);
   font:inherit;font-size:14px;box-shadow:0 2px 14px #0002;cursor:pointer
 }
 #site-music[data-position="top"]{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
-#site-music:focus-visible{outline:3px solid var(--accent-color);outline-offset:3px}
+#site-music:not([hidden]){display:flex;align-items:center;gap:4px;max-width:calc(100vw - 40px)}
+#site-music :is(button,select){background:transparent;color:inherit;font:inherit;cursor:pointer;border:0;padding:6px;min-height:38px}
+#site-music button{white-space:nowrap}
+#site-music select{max-width:min(42vw,190px);min-width:0;border-left:1px solid var(--card-separator-color);text-overflow:ellipsis}
+#site-music option{color:var(--card-text-color-main);background:var(--card-background)}
+body.story-background{background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+#site-music :focus-visible{outline:3px solid var(--accent-color);outline-offset:3px}
