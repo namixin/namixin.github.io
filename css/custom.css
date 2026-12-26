@@ -1,12 +1,21 @@
-* {
-  cursor: none !important;
+@media (any-pointer:fine) {
+  html.custom-pointer, html.custom-pointer * {cursor:none !important}
 }
+.site-pointer {
+  position:fixed;top:0;left:0;pointer-events:none;z-index:2147483647;
+  box-sizing:border-box;image-rendering:pixelated;object-fit:contain;
+}
+.site-pointer.ring,.site-pointer.dot {border-radius:50%;box-shadow:0 0 0 1px #fffd,0 1px 5px #0004}
+.site-pointer.ring {border:2px solid currentColor}
+.site-pointer.dot,.site-pointer.ring.active {background:currentColor}
+.site-pointer.cross {background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;filter:drop-shadow(0 0 1px white)}
 
-.cursor-gif {
-  position: fixed;
-  width: 32px;
-  height: 32px;
-  pointer-events: none;
-  z-index: 9999;
-  image-rendering: pixelated;
+#site-music {
+  position:fixed;z-index:90;right:calc(16px + env(safe-area-inset-right));
+  bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;
+  padding:0 15px;border-radius:24px;border:1px solid var(--card-separator-color);
+  color:var(--card-text-color-main);background:var(--card-background);
+  font:inherit;font-size:14px;box-shadow:0 2px 14px #0002;cursor:pointer
 }
+#site-music[data-position="top"]{bottom:auto;top:calc(16px + env(safe-area-inset-top))}
+#site-music:focus-visible{outline:3px solid var(--accent-color);outline-offset:3px}
